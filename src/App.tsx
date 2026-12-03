@@ -74,7 +74,7 @@ export default function App() {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-24 pt-5 lg:grid-cols-[220px_minmax(0,1fr)] lg:pt-8">
+      <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-10 pt-5 lg:grid-cols-[220px_minmax(0,1fr)] lg:pt-8">
         <aside className="hidden lg:block">
           <div className="sticky top-28 space-y-4">
             <Nav tab={tab} onChange={navigate} variant="side" />
