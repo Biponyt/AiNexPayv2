@@ -1,6 +1,6 @@
 # AiNexPayx
 
-A mobile-first USDC payment app on Arc Testnet: send USDC, receive USDC with a QR code, and track your transaction history. Dark and light themes included.
+A mobile-first USDC payment app on Arc Testnet: send USDC, receive USDC with a QR code, swap between USDC and EURC, and track your transaction history. Dark and light themes included.
 
 Built with [Arc Studio](https://studio.arc.io)
 
@@ -9,6 +9,7 @@ Built with [Arc Studio](https://studio.arc.io)
 - React 18, TypeScript, Vite, Tailwind CSS
 - wagmi v2, viem, ConnectKit (MetaMask / browser wallets, optional WalletConnect)
 - USDC ERC-20 transfers on Arc Testnet (no custom smart contract)
+- Circle App Kit for USDC and EURC swaps
 
 ## Development
 
@@ -23,6 +24,7 @@ bun run check    # lint and typecheck
 ### Environment variables
 
 - `VITE_WALLETCONNECT_PROJECT_ID` (optional): WalletConnect project ID from https://cloud.walletconnect.com. Without it, only browser-extension wallets such as MetaMask are offered.
+- `VITE_EURC_ADDRESS_ARC_TESTNET`: EURC token address on Arc Testnet, required for Swap.
 - `RPC_PROXY_BASE_URL`, `RPC_PROXY_TOKEN`, `RPC_PROXY_CHAINS`: provisioned by Arc Studio for backend services. Optional outside Arc Studio. This app has no backend and does not read them.
 
 ## Notes

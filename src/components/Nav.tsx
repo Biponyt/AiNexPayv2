@@ -1,13 +1,14 @@
-import { ArrowDownLeft, ArrowUpRight, History, LayoutDashboard, type LucideIcon } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, ArrowLeftRight, History, LayoutDashboard, type LucideIcon } from 'lucide-react'
 import { clsx } from 'clsx'
 
-export type Tab = 'dashboard' | 'send' | 'receive' | 'history'
+export type Tab = 'dashboard' | 'send' | 'receive' | 'swap' | 'history'
 
-export const TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'send', label: 'Send', icon: ArrowUpRight },
-  { id: 'receive', label: 'Receive', icon: ArrowDownLeft },
-  { id: 'history', label: 'History', icon: History },
+export const TABS: { id: Tab; label: string; short: string; icon: LucideIcon }[] = [
+  { id: 'dashboard', label: 'Dashboard', short: 'Home', icon: LayoutDashboard },
+  { id: 'send', label: 'Send', short: 'Send', icon: ArrowUpRight },
+  { id: 'receive', label: 'Receive', short: 'Receive', icon: ArrowDownLeft },
+  { id: 'swap', label: 'Swap', short: 'Swap', icon: ArrowLeftRight },
+  { id: 'history', label: 'History', short: 'History', icon: History },
 ]
 
 interface NavProps {
@@ -22,11 +23,11 @@ export function Nav({ tab, onChange, variant }: NavProps) {
       aria-label="Main"
       className={clsx(
         variant === 'bar'
-          ? 'grid grid-cols-4 gap-1 rounded-2xl border border-line bg-surface p-1 lg:hidden'
+          ? 'grid grid-cols-5 gap-1 rounded-2xl border border-line bg-surface p-1 lg:hidden'
           : 'hidden flex-col gap-1 lg:flex',
       )}
     >
-      {TABS.map(({ id, label, icon: Icon }) => {
+      {TABS.map(({ id, label, short, icon: Icon }) => {
         const active = tab === id
         return (
           <button
@@ -40,7 +41,7 @@ export function Nav({ tab, onChange, variant }: NavProps) {
             )}
           >
             <Icon className="size-[18px]" aria-hidden />
-            {label}
+            {variant === 'bar' ? short : label}
           </button>
         )
       })}

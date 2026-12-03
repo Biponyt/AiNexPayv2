@@ -14,6 +14,7 @@ import { resumePendingTracking } from '@/lib/txTracker'
 import { Dashboard } from '@/views/Dashboard'
 import { Send } from '@/views/Send'
 import { Receive } from '@/views/Receive'
+import { Swap } from '@/views/Swap'
 import { History } from '@/views/History'
 
 function readTab(): Tab {
@@ -107,6 +108,7 @@ export default function App() {
               {tab === 'dashboard' && <Dashboard onNavigate={navigate} />}
               {tab === 'send' && <Send sender={sender} />}
               {tab === 'receive' && <Receive />}
+              {tab === 'swap' && <Swap />}
               {tab === 'history' && <History onNavigate={navigate} />}
             </motion.div>
           </AnimatePresence>
