@@ -1,6 +1,6 @@
 # AiNexPayx
 
-A mobile-first USDC payment app on Arc Testnet: send USDC, receive USDC with a QR code, swap between USDC and EURC, and track your transaction history. Dark and light themes included.
+A mobile-first USDC payment app on Arc Testnet: send USDC, receive USDC with a QR code, swap between USDC and EURC, bridge USDC to other testnets with Circle CCTP, and track your transaction history. Dark and light themes included.
 
 Built with [Arc Studio](https://studio.arc.io)
 
@@ -9,7 +9,7 @@ Built with [Arc Studio](https://studio.arc.io)
 - React 18, TypeScript, Vite, Tailwind CSS
 - wagmi v2, viem, ConnectKit (MetaMask / browser wallets, optional WalletConnect)
 - USDC ERC-20 transfers on Arc Testnet (no custom smart contract)
-- Circle App Kit for USDC and EURC swaps
+- Circle App Kit for USDC and EURC swaps and native CCTP bridging
 
 ## Development
 

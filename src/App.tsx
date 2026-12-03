@@ -15,6 +15,7 @@ import { Dashboard } from '@/views/Dashboard'
 import { Send } from '@/views/Send'
 import { Receive } from '@/views/Receive'
 import { Swap } from '@/views/Swap'
+import { Bridge } from '@/views/Bridge'
 import { History } from '@/views/History'
 
 function readTab(): Tab {
@@ -96,7 +97,7 @@ export default function App() {
         </aside>
 
         <main className="min-w-0 space-y-4">
-          <NetworkBanner />
+          {tab !== 'bridge' && <NetworkBanner />}
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={tab}
@@ -109,6 +110,7 @@ export default function App() {
               {tab === 'send' && <Send sender={sender} />}
               {tab === 'receive' && <Receive />}
               {tab === 'swap' && <Swap />}
+              {tab === 'bridge' && <Bridge />}
               {tab === 'history' && <History onNavigate={navigate} />}
             </motion.div>
           </AnimatePresence>

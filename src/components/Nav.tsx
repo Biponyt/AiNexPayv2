@@ -1,13 +1,14 @@
-import { ArrowDownLeft, ArrowUpRight, ArrowLeftRight, History, LayoutDashboard, type LucideIcon } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, ArrowLeftRight, History, Waypoints, LayoutDashboard, type LucideIcon } from 'lucide-react'
 import { clsx } from 'clsx'
 
-export type Tab = 'dashboard' | 'send' | 'receive' | 'swap' | 'history'
+export type Tab = 'dashboard' | 'send' | 'receive' | 'swap' | 'bridge' | 'history'
 
 export const TABS: { id: Tab; label: string; short: string; icon: LucideIcon }[] = [
   { id: 'dashboard', label: 'Dashboard', short: 'Home', icon: LayoutDashboard },
   { id: 'send', label: 'Send', short: 'Send', icon: ArrowUpRight },
   { id: 'receive', label: 'Receive', short: 'Receive', icon: ArrowDownLeft },
   { id: 'swap', label: 'Swap', short: 'Swap', icon: ArrowLeftRight },
+  { id: 'bridge', label: 'Bridge', short: 'Bridge', icon: Waypoints },
   { id: 'history', label: 'History', short: 'History', icon: History },
 ]
 
@@ -23,7 +24,7 @@ export function Nav({ tab, onChange, variant }: NavProps) {
       aria-label="Main"
       className={clsx(
         variant === 'bar'
-          ? 'grid grid-cols-5 gap-1 rounded-2xl border border-line bg-surface p-1 lg:hidden'
+          ? 'grid grid-cols-6 gap-1 rounded-2xl border border-line bg-surface p-1 lg:hidden'
           : 'hidden flex-col gap-1 lg:flex',
       )}
     >
