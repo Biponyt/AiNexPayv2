@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens: space-separated RGB channels so Tailwind alpha modifiers work. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: 8 17 31;
+  --bg-2: 13 27 47;
+  --surface: 16 31 54;
+  --surface-2: 22 40 68;
+  --ink: 234 241 251;
+  --ink-2: 203 216 235;
+  --muted: 148 166 192;
+  --line: 255 255 255;
+  --line-alpha: 0.09;
+  --primary: 107 162 245;
+  --primary-ink: 8 17 31;
+  --accent: 107 162 245;
+  --success: 99 214 150;
+  --danger: 244 114 128;
+  --warn: 242 187 92;
+  --shadow: 0 0 0;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: 242 246 251;
+  --bg-2: 233 239 248;
+  --surface: 255 255 255;
+  --surface-2: 240 244 250;
+  --ink: 13 27 47;
+  --ink-2: 40 58 84;
+  --muted: 92 108 132;
+  --line: 13 27 47;
+  --line-alpha: 0.1;
+  --primary: 18 49 90;
+  --primary-ink: 255 255 255;
+  --accent: 36 99 200;
+  --success: 22 128 74;
+  --danger: 186 43 76;
+  --warn: 176 110 12;
+  --shadow: 18 49 90;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: 'DM Sans', sans-serif;
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.display {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', Menlo, monospace;
+}
+
+/* Subtle ambient glow behind the app shell */
+.app-bg {
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgb(var(--accent) / 0.16), transparent 60%),
+    radial-gradient(700px 360px at -10% 10%, rgb(var(--accent) / 0.08), transparent 60%),
+    rgb(var(--bg));
+}
+
+.card {
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--line) / var(--line-alpha));
+  box-shadow: 0 1px 2px rgb(var(--shadow) / 0.06), 0 12px 32px -16px rgb(var(--shadow) / 0.25);
+}
+
+.field {
+  background: rgb(var(--surface-2));
+  border: 1px solid rgb(var(--line) / var(--line-alpha));
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field:focus-within {
+  border-color: rgb(var(--accent) / 0.7);
+  box-shadow: 0 0 0 3px rgb(var(--accent) / 0.18);
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--ink) / 0.06) 0%,
+    rgb(var(--ink) / 0.12) 50%,
+    rgb(var(--ink) / 0.06) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+
+input::placeholder {
+  color: rgb(var(--muted) / 0.6);
+}
